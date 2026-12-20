@@ -299,6 +299,10 @@ FAQ_HOME = [
 ]
 
 FAQ_EXTRA = [
+    ("¿Voy a tener que esperar cuando llegue?",
+     "No debería. Trabajamos con un sistema de turnos organizado para que no haya esperas innecesarias, y la atención es individual, en un consultorio privado."),
+    ("¿Cómo son las normas de higiene?",
+     "El consultorio está acondicionado con normas de higiene y asepsia de nivel quirúrgico."),
     ("¿Qué es el PDRN?",
      "Es uno de los activos estrella de la cosmética coreana (polidesoxirribonucleótido, de origen salmón). Se usa para regenerar la piel, mejorar la elasticidad y darle luz. Lo usamos en el facial K-Beauty, en el ritual coreano y en el cuidado de manos."),
     ("¿Qué son los exosomas V-Tech?",

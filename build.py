@@ -481,9 +481,10 @@ def page_home():
   <section class="intro wrap" aria-labelledby="intro-title">
     <div class="intro-text">
       <p class="eyebrow">Sobre KAM</p>
-      <h2 id="intro-title" class="display">Un centro chico de Recoleta, atendido por su dueña<em> y su equipo.</em></h2>
-      <p>KAM está pensado para el cuidado de la piel y el cuerpo de la mujer. Trabajamos con aparatología según las normas de ANMAT y con marcas que elegimos por cómo responden en cabina.</p>
-      <p>Antes de cualquier tratamiento hay una consulta sin cargo. No todas las pieles ni todos los cuerpos necesitan lo mismo, y preferimos decírtelo de entrada.</p>
+      <h2 id="intro-title" class="display">Privacidad, puntualidad<em> y bioseguridad.</em></h2>
+      <p>En KAM priorizamos la calidad por sobre la cantidad. Los turnos están organizados con precisión para que no haya esperas innecesarias y tu visita sea tranquila.</p>
+      <p>Tenemos una sala de recepción amplia y un consultorio exclusivo, también amplio, preparado con normas de higiene y asepsia de nivel quirúrgico. La atención es individual, en un espacio privado y seguro.</p>
+      <p>Trabajamos con aparatología según las normas de ANMAT. Y antes de cualquier tratamiento hay una consulta sin cargo, porque no todas las pieles ni todos los cuerpos necesitan lo mismo.</p>
       <ul class="facts">
         <li><strong>{BIZ['rating']}</strong><span>de puntaje en Google, con {BIZ['reviews']} reseñas</span></li>
         <li><strong>{total}</strong><span>tratamientos faciales, corporales y masajes</span></li>
@@ -722,6 +723,7 @@ def llms_txt():
         f"- Instagram: {BIZ['instagram_handle']}",
         f"- Reseñas: {BIZ['rating']} de 5 en Google, con {BIZ['reviews']} reseñas (diciembre de 2026).",
         "- Primera consulta de evaluación: sin cargo.",
+        "- El centro: sala de recepción amplia y un consultorio exclusivo con normas de higiene y asepsia de nivel quirúrgico. Atención individual y privada, con turnos organizados para evitar esperas.",
         "- Novedades: facial K-Beauty con PDRN Cristal y PDRN Bioserum (NAD/NMN y polipéptidos), exosomas V-Tech de origen italiano con microneedling (Dermapen), ritual de masaje facial coreano y cuidado de manos con radiofrecuencia y PDRN. Productos PDRN disponibles para la rutina en casa.",
         "- Aparatología según normas ANMAT.",
     ] + [f"- {t}: {', '.join(bs)}. {d}" for t, bs, d in PRODUCT_LINES] + [
