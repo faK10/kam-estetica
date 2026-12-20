@@ -31,8 +31,21 @@ BIZ = {
     "maps_dir": "https://www.google.com/maps/dir/?api=1&destination=Kam+Est%C3%A9tica+Recoleta%2C+Av.+Santa+Fe+1984%2C+CABA",
     "rating": "4,8",
     "reviews": 115,
-    "brands": ["Meditea", "Prodermic", "Idraet", "Fine", "Long", "Bdy-H", "V-Tech", "PDRN Cristal"],
+    "brands": ["Exel", "Medicube", "Mary&May", "Tison", "Hydro Jelly Mask", "Prodermic", "Kosmos",
+               "Meditea", "Idraet", "Fine", "Long", "Bdy-H", "V-Tech", "PDRN Cristal"],
 }
+
+# Líneas de productos que usa KAM en cabina (y que se pueden recomendar para casa).
+PRODUCT_LINES = [
+    ("Orgánica y vegana", ["Exel"],
+     "Productos orgánicos y veganos, para quienes prefieren una rutina libre de ingredientes de origen animal."),
+    ("Cosmética coreana original", ["Medicube", "Mary&May", "Tison", "y muchas más"],
+     "Líneas coreanas originales, con los activos del skin care de Corea, como el PDRN."),
+    ("Máscaras coreanas", ["Hydro Jelly Mask"],
+     "Máscaras hidrojelly coreanas para hidratar y devolver luz al cerrar cada facial."),
+    ("Cosmética profesional", ["Prodermic", "Kosmos", "Meditea", "Idraet"],
+     "Marcas de uso profesional en cabina, elegidas por cómo responde la piel."),
+]
 
 # Destino de los pedidos de turno. Cuando el cliente confirme su casilla,
 # se cambia acá y en static/send.php.
@@ -105,7 +118,7 @@ CATEGORIES = [
                     ("led", "Cabina LED y máscara LED",
                      "Fototerapia con luz de distintos colores según lo que necesite la piel: estimular colágeno, hidratar o calmar."),
                     ("mascaras", "Máscaras faciales",
-                     "Jelly mask para hidratación y luminosidad, y máscaras importadas de Francia, España e Italia para cerrar cada tratamiento."),
+                     "Máscaras coreanas Hydro Jelly Mask para hidratación y luminosidad, y máscaras importadas de Francia, España e Italia para cerrar cada tratamiento."),
                 ],
             },
         ],
@@ -296,8 +309,10 @@ FAQ_EXTRA = [
      "Sí, por ejemplo un tratamiento corporal con drenaje linfático, o una limpieza facial con LED. En la consulta armamos la combinación que tenga sentido para vos."),
     ("¿La aparatología está aprobada por ANMAT?",
      "Trabajamos con aparatología según las normas establecidas por ANMAT, que contemplan Buenas Prácticas de Fabricación."),
-    ("¿Qué marcas usan?",
-     "Entre otras, Meditea, Prodermic, Idraet, Fine, Long y Bdy-H."),
+    ("¿Qué productos usan?",
+     "Trabajamos con la línea orgánica y vegana Exel, líneas coreanas originales como Medicube, Mary&May y Tison, máscaras coreanas Hydro Jelly Mask, y marcas profesionales como Prodermic y Kosmos, entre otras."),
+    ("¿Tienen productos veganos?",
+     "Sí. Usamos la línea orgánica y vegana Exel. Si preferís que tu tratamiento sea solo con productos veganos, avisanos al pedir el turno."),
     ("¿Quién hace los peelings químicos y los rellenos?",
      "Una médica. El resto de los tratamientos los hacen las profesionales del equipo de KAM."),
     ("¿Cómo llego en transporte público?",

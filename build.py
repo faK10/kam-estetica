@@ -13,7 +13,7 @@ import shutil
 from datetime import date
 
 from site_data import (BIZ, CATEGORIES, FAQ_EXTRA, FAQ_HOME, LEAD_EMAIL,
-                       REVIEWS, SITE_URL)
+                       PRODUCT_LINES, REVIEWS, SITE_URL)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
@@ -404,7 +404,11 @@ def page_home():
           <blockquote><p>{e(t)}</p></blockquote>
           <figcaption>{e(n)} <span>· {e(w)} en Google</span></figcaption>
         </figure>""" for n, w, t in REVIEWS)
-    brands = "".join(f"<li>{b}</li>" for b in BIZ["brands"])
+    lines_html = "".join(f"""
+          <div class="pl-row">
+            <dt>{e(t)}</dt>
+            <dd><ul class="brands">{"".join(f'<li class="more">{e(b)}</li>' if b.startswith("y ") else f"<li>{e(b)}</li>" for b in bs)}</ul><p>{e(d)}</p></dd>
+          </div>""" for t, bs, d in PRODUCT_LINES)
     total = sum(len(g["items"]) for c in CATEGORIES for g in c["groups"])
     novedades = [
         ("tratamientos-faciales", "facial-k-beauty-pdrn", "Facial K-Beauty con PDRN", "PDRN Cristal y Bioserum con NAD/NMN y polipéptidos. Efecto glass skin."),
@@ -537,10 +541,11 @@ def page_home():
     <div class="wrap tecno-grid">
       {img(r, 'facial-aparato', 'Tratamiento facial con aparatología', sizes='(min-width: 900px) 50vw, 100vw', cls='tecno-img')}
       <div>
-        <p class="eyebrow eyebrow-light">Tecnología y marcas</p>
-        <h2 id="tecno-title" class="display">Equipos según normas ANMAT.<em> Marcas que conocés.</em></h2>
-        <p>Usamos aparatología según las normativas de ANMAT, que contemplan Buenas Prácticas de Fabricación: HIFU 3D, radiofrecuencia tripolar y fraccionada, criolipólisis, ultracavitación, ondas de choque y LED.</p>
-        <ul class="brands">{brands}</ul>
+        <p class="eyebrow eyebrow-light">Tecnología y productos</p>
+        <h2 id="tecno-title" class="display">Equipos según normas ANMAT.<em> Productos que elegimos.</em></h2>
+        <p>Aparatología según las normativas de ANMAT, que contemplan Buenas Prácticas de Fabricación: HIFU 3D, radiofrecuencia tripolar y fraccionada, criolipólisis, ultracavitación, ondas de choque y LED. Y en cabina, estas líneas:</p>
+        <dl class="product-lines">{lines_html}
+        </dl>
       </div>
     </div>
   </section>
@@ -718,7 +723,8 @@ def llms_txt():
         f"- Reseñas: {BIZ['rating']} de 5 en Google, con {BIZ['reviews']} reseñas (diciembre de 2026).",
         "- Primera consulta de evaluación: sin cargo.",
         "- Novedades: facial K-Beauty con PDRN Cristal y PDRN Bioserum (NAD/NMN y polipéptidos), exosomas V-Tech de origen italiano con microneedling (Dermapen), ritual de masaje facial coreano y cuidado de manos con radiofrecuencia y PDRN. Productos PDRN disponibles para la rutina en casa.",
-        "- Aparatología según normas ANMAT. Marcas: " + ", ".join(BIZ["brands"]) + ".",
+        "- Aparatología según normas ANMAT.",
+    ] + [f"- {t}: {', '.join(bs)}. {d}" for t, bs, d in PRODUCT_LINES] + [
         "- Peelings químicos y rellenos con ácido hialurónico: los realiza una médica.",
         "- Precios: dependen del tratamiento y la cantidad de sesiones; se informan por WhatsApp o en la consulta.",
         "",
