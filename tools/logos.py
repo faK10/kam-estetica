@@ -108,8 +108,14 @@ VERSIONS = {
     "v3": dict(shapes=INNER + OUTER + HEADS, solid=True, sub=True),
 }
 
+CHOSEN = "v1"  # elegida por el cliente
+
 if __name__ == "__main__":
+    import sys
+    todas = "--todas" in sys.argv  # para volver a comparar las tres
     for v, o in VERSIONS.items():
+        if not todas and v != CHOSEN:
+            continue
         for light in (False, True):
             sub = None
             if o.get("sub"):
@@ -118,7 +124,11 @@ if __name__ == "__main__":
             name = f"logo-{v}{'-light' if light else ''}.svg"
             open(os.path.join(OUT, name), "w").write(s)
             print(name, len(s), "bytes")
-    # favicon con el símbolo simplificado (se lee a 16 px)
+    # favicon: el símbolo de la versión elegida, con un solo degradé
     fav = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 198 166">'
-           f'<defs>{gradient("fg")}</defs>{symbol(INNER + OUTER + DOTS, "url(#fg)", 1, 0, -20)}</svg>\n')
-    open(os.path.join(OUT, "favicon-v2.svg"), "w").write(fav)
+           f'<defs>{gradient("fg")}</defs>{symbol(VERSIONS[CHOSEN]["shapes"], "url(#fg)", 1, 0, -20)}</svg>\n')
+    open(os.path.join(ROOT, "static", "favicon.svg"), "w").write(fav)
+    # ícono cuadrado (apple-touch-icon y perfil): símbolo centrado sobre blanco
+    icon = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><rect width="240" height="240" fill="#ffffff"/>'
+            f'<defs>{gradient("ig")}</defs>{symbol(VERSIONS[CHOSEN]["shapes"], "url(#ig)", 0.95, 31.6, 48.3 - 19)}</svg>\n')
+    open(os.path.join(ROOT, "raw", "icon.svg"), "w").write(icon)
