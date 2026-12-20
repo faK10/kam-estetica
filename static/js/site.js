@@ -10,10 +10,18 @@
   var header = document.querySelector("[data-header]");
   var isHome = document.body.classList.contains("page-home");
   var waFloat = document.querySelector(".wa-float");
+  var turnoFloat = document.querySelector("[data-turno-float]");
   function onScroll() {
     if (!header) return;
     header.classList.toggle("is-solid", !isHome || window.scrollY > 40);
     if (waFloat && isHome) waFloat.classList.toggle("is-hidden", window.scrollY < window.innerHeight * 0.6);
+    if (turnoFloat) {
+      var sec = document.getElementById("turno");
+      var r = sec ? sec.getBoundingClientRect() : null;
+      var formVisible = r && r.top < window.innerHeight * 0.8 && r.bottom > 0;
+      var onHero = isHome && window.scrollY < window.innerHeight * 0.6;
+      turnoFloat.classList.toggle("is-hidden", Boolean(formVisible || onHero));
+    }
   }
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });

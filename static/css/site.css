@@ -414,7 +414,7 @@ section { position: relative; }
 .wa-float svg { width: 30px; height: 30px; fill: currentColor; }
 .wa-float:hover { transform: scale(1.06); }
 .wa-float.is-hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
-.preview-badge { position: fixed; left: 1rem; bottom: 1rem; z-index: 60; background: var(--barro); color: #fff; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; padding: .45rem .8rem; border-radius: 999px; }
+.preview-badge { position: fixed; left: 50%; transform: translateX(-50%); top: calc(var(--header-h) + .6rem); pointer-events: none; z-index: 60; background: var(--barro); color: #fff; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; padding: .45rem .8rem; border-radius: 999px; }
 
 /* ---- páginas de categoría */
 .cat-hero { padding-top: calc(var(--header-h) + clamp(2rem, 5vw, 4rem)); padding-bottom: clamp(3rem, 6vw, 5rem); }
@@ -516,3 +516,17 @@ section { position: relative; }
   .longevity-media { order: -1; }
   .longevity-media img { aspect-ratio: 16 / 10; }
 }
+
+/* botón flotante de turno */
+.turno-float {
+  position: fixed; left: clamp(1rem, 2.5vw, 1.75rem); bottom: clamp(1rem, 2.5vw, 1.75rem); z-index: 40;
+  display: inline-flex; align-items: center; gap: .55rem; height: 54px; padding: 0 1.35rem 0 1.1rem;
+  border-radius: 999px; background: var(--azul-grad); color: #fff; text-decoration: none;
+  font: 600 .98rem/1 var(--sans); letter-spacing: .01em;
+  box-shadow: 0 12px 30px -10px rgba(27, 117, 188, .7);
+  transition: transform .25s var(--ease), opacity .3s, box-shadow .25s;
+}
+.turno-float svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.turno-float:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -10px rgba(27, 117, 188, .85); }
+.turno-float.is-hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+body.menu-open .turno-float, body.menu-open .wa-float { opacity: 0; pointer-events: none; }
