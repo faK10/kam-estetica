@@ -161,7 +161,7 @@ def head(r, title, desc, path, graph, og_img="og.jpg"):
 <meta name="description" content="{e(desc)}">
 {robots}
 <link rel="canonical" href="{canonical}">
-<meta name="theme-color" content="#221b17">
+<meta name="theme-color" content="#0d0d0d">
 <meta name="geo.region" content="AR-C">
 <meta name="geo.placename" content="Recoleta, Buenos Aires">
 <meta name="geo.position" content="{BIZ['lat']};{BIZ['lng']}">
@@ -180,7 +180,7 @@ def head(r, title, desc, path, graph, og_img="og.jpg"):
 <link rel="apple-touch-icon" href="{r}img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Jost:wght@400;500&display=swap">
 <link rel="stylesheet" href="{r}css/site.css?v={VERSION}">
 {ld_script(graph)}
 </head>"""
@@ -196,7 +196,8 @@ def header(r, active=""):
 <header class="site-header" data-header>
   <div class="wrap header-inner">
     <a class="brand" href="{r}" aria-label="KAM Estética Recoleta, inicio">
-      <img src="{r}img/logo-kam.png" alt="KAM Recoleta" width="600" height="319">
+      <img class="logo-dark" src="{r}img/logo-kam.svg" alt="KAM Recoleta" width="523" height="185">
+      <img class="logo-light" src="{r}img/logo-kam-light.svg" alt="" width="523" height="185" aria-hidden="true">
     </a>
     <nav class="nav" aria-label="Principal">
       <ul>
@@ -349,7 +350,7 @@ def footer(r):
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <img src="{r}img/logo-kam.png" alt="KAM Recoleta" width="600" height="319" loading="lazy">
+      <img src="{r}img/logo-kam-light.svg" alt="KAM Recoleta" width="523" height="185" loading="lazy">
       <p>Centro de estética integral en Recoleta, Buenos Aires.</p>
     </div>
     <nav aria-label="Tratamientos"><p class="footer-title">Tratamientos</p><ul>{cats}<li><a href="{r}preguntas-frecuentes/">Preguntas frecuentes</a></li></ul></nav>
@@ -404,6 +405,15 @@ def page_home():
           <figcaption>{e(n)} <span>· {e(w)} en Google</span></figcaption>
         </figure>""" for n, w, t in REVIEWS)
     brands = "".join(f"<li>{b}</li>" for b in BIZ["brands"])
+    total = sum(len(g["items"]) for c in CATEGORIES for g in c["groups"])
+    novedades = [
+        ("tratamientos-faciales", "facial-k-beauty-pdrn", "Facial K-Beauty con PDRN", "PDRN Cristal y Bioserum con NAD/NMN y polipéptidos. Efecto glass skin."),
+        ("tratamientos-faciales", "exosomas-v-tech", "Exosomas V-Tech", "Origen italiano, biotecnología, aplicados con microneedling (Dermapen)."),
+        ("tratamiento-relax", "ritual-masaje-facial-coreano", "Ritual de masaje facial coreano", "Drenaje, relajación profunda y efecto lifting, con PDRN y exosomas."),
+        ("tratamientos-corporales", "cuidado-de-manos", "Cuidado de manos con PDRN", "Varios pasos con radiofrecuencia y los nuevos PDRN."),
+    ]
+    nov_html = "".join(f"""
+          <li><a href="{pg}/#{a}"><span class="nov-name">{n}</span><span class="nov-text">{t}</span><span class="nov-arrow" aria-hidden="true">→</span></a></li>""" for pg, a, n, t in novedades)
 
     graph = [ld_business(), {
         "@type": "WebSite", "@id": f"{SITE_URL}/#web", "url": f"{SITE_URL}/",
@@ -412,7 +422,7 @@ def page_home():
     }, ld_faq(FAQ_HOME)]
 
     body = f"""{head(r, "KAM Estética Recoleta | Faciales, corporales y masajes en Av. Santa Fe 1984",
-            "Centro de estética en Recoleta: limpieza facial, peelings, HIFU, criolipólisis, radiofrecuencia y masajes. 4,8 en Google con 115 reseñas. Primera consulta sin cargo. Lun a vie de 10 a 19 h.",
+            "Centro de estética en Recoleta: facial K-Beauty con PDRN, exosomas, limpieza facial, HIFU, criolipólisis, radiofrecuencia y masajes. 4,8 en Google con 115 reseñas. Primera consulta sin cargo. Lun a vie de 10 a 19 h.",
             "", graph)}
 <body class="page-home">
 {header(r, "home")}
@@ -427,7 +437,7 @@ def page_home():
       <p class="eyebrow eyebrow-light">Centro de estética · Recoleta, Buenos Aires</p>
       <h1 id="hero-title" class="display hero-title">Estética en Recoleta,<br><em>sin apuro.</em></h1>
       <div class="hero-bottom">
-        <p class="hero-lead">Faciales, aparatología corporal y masajes en Av. Santa Fe 1984. La primera consulta no se cobra: vemos tu piel o la zona que te preocupa y te decimos qué conviene hacer. Y qué no.</p>
+        <p class="hero-lead">Faciales, aparatología corporal, masajes y lo nuevo en skin care coreano, en Av. Santa Fe 1984. La primera consulta no se cobra: vemos tu piel o la zona que te preocupa y te decimos qué conviene hacer. Y qué no.</p>
         <div class="hero-actions">
           <a class="btn btn-light" href="#turno">Pedir turno</a>
           <a class="btn btn-ghost-light" href="{wa_link()}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
@@ -443,6 +453,27 @@ def page_home():
     <ul class="marquee-track">{marquee}{marquee}</ul>
   </div>
 
+  <section class="novedad" aria-labelledby="nov-title">
+    <div class="wrap novedad-grid">
+      <div class="novedad-media">
+        {img(r, 'kbeauty', 'Piel luminosa con efecto glass skin y un frasco de sérum', sizes='(min-width: 900px) 42vw, 100vw')}
+        <span class="novedad-tag">Nuevo</span>
+      </div>
+      <div class="novedad-text">
+        <p class="eyebrow">Nuevo en KAM</p>
+        <h2 id="nov-title" class="display">Llegó el skin care coreano<em> a Recoleta.</em></h2>
+        <p>Sumamos activos de la cosmética coreana, como el PDRN, y exosomas de biotecnología italiana. Por el lanzamiento hay promociones especiales: preguntanos por WhatsApp.</p>
+        <ul class="nov-list">{nov_html}
+        </ul>
+        <p class="nov-note">PDRN Cristal y PDRN Bioserum también los podés llevar para tu rutina en casa, así mantenés los resultados entre sesiones.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#turno" data-t="facial-k-beauty-pdrn">Pedir turno K-Beauty</a>
+          <a class="btn btn-ghost" href="{wa_link("Hola, quiero consultar por la promoción de lanzamiento K-Beauty.")}" target="_blank" rel="noopener">Consultar la promo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="intro wrap" aria-labelledby="intro-title">
     <div class="intro-text">
       <p class="eyebrow">Sobre KAM</p>
@@ -451,7 +482,7 @@ def page_home():
       <p>Antes de cualquier tratamiento hay una consulta sin cargo. No todas las pieles ni todos los cuerpos necesitan lo mismo, y preferimos decírtelo de entrada.</p>
       <ul class="facts">
         <li><strong>{BIZ['rating']}</strong><span>de puntaje en Google, con {BIZ['reviews']} reseñas</span></li>
-        <li><strong>+30</strong><span>tratamientos faciales, corporales y masajes</span></li>
+        <li><strong>{total}</strong><span>tratamientos faciales, corporales y masajes</span></li>
         <li><strong>2</strong><span>cuadras del subte D, estación Callao</span></li>
       </ul>
     </div>
@@ -686,6 +717,7 @@ def llms_txt():
         f"- Instagram: {BIZ['instagram_handle']}",
         f"- Reseñas: {BIZ['rating']} de 5 en Google, con {BIZ['reviews']} reseñas (diciembre de 2026).",
         "- Primera consulta de evaluación: sin cargo.",
+        "- Novedades: facial K-Beauty con PDRN Cristal y PDRN Bioserum (NAD/NMN y polipéptidos), exosomas V-Tech de origen italiano con microneedling (Dermapen), ritual de masaje facial coreano y cuidado de manos con radiofrecuencia y PDRN. Productos PDRN disponibles para la rutina en casa.",
         "- Aparatología según normas ANMAT. Marcas: " + ", ".join(BIZ["brands"]) + ".",
         "- Peelings químicos y rellenos con ácido hialurónico: los realiza una médica.",
         "- Precios: dependen del tratamiento y la cantidad de sesiones; se informan por WhatsApp o en la consulta.",

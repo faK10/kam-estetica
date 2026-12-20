@@ -31,7 +31,7 @@ BIZ = {
     "maps_dir": "https://www.google.com/maps/dir/?api=1&destination=Kam+Est%C3%A9tica+Recoleta%2C+Av.+Santa+Fe+1984%2C+CABA",
     "rating": "4,8",
     "reviews": 115,
-    "brands": ["Meditea", "Prodermic", "Idraet", "Fine", "Long", "Bdy-H"],
+    "brands": ["Meditea", "Prodermic", "Idraet", "Fine", "Long", "Bdy-H", "V-Tech", "PDRN Cristal"],
 }
 
 # Destino de los pedidos de turno. Cuando el cliente confirme su casilla,
@@ -46,16 +46,25 @@ CATEGORIES = [
         "name": "Faciales",
         "nav": "Faciales",
         "title": "Tratamientos faciales en Recoleta | KAM Estética",
-        "desc": "Limpieza facial profunda, peelings, radiofrecuencia, HIFU 3D, dermaplaning y protocolos para acné y rosácea en Av. Santa Fe 1984, Recoleta. Consulta sin cargo.",
+        "desc": "Facial K-Beauty con PDRN, exosomas V-Tech con microneedling, limpieza facial profunda, peelings, radiofrecuencia, HIFU 3D, dermaplaning y protocolos para acné y rosácea en Av. Santa Fe 1984, Recoleta. Consulta sin cargo.",
         "h1": "Tratamientos faciales",
         "h1_em": "en Recoleta",
         "lead": "Empezamos siempre por mirar tu piel. Con eso definimos si conviene una limpieza, un peeling o aparatología, y cuántas sesiones tiene sentido hacer.",
-        "summary": "Limpiezas profundas, peelings, radiofrecuencia, HIFU y protocolos para acné y rosácea.",
+        "summary": "Facial K-Beauty con PDRN, exosomas, limpiezas profundas, peelings, radiofrecuencia y HIFU.",
         "img": "facial-arcilla",
         "img_alt": "Profesional aplicando una máscara de arcilla en el rostro de una clienta",
         "side_img": "facial-aparato",
         "side_alt": "Tratamiento facial con aparatología en cabina",
         "groups": [
+            {
+                "title": "Nuevo · K-Beauty y biotecnología",
+                "items": [
+                    ("facial-k-beauty-pdrn", "Facial K-Beauty con PDRN",
+                     "Protocolo de cosmética coreana con PDRN Cristal y PDRN Bioserum con NAD/NMN y polipéptidos. Son activos que ayudan a regenerar la piel, mejorar la elasticidad y devolverle luz al rostro, con un efecto glass skin natural."),
+                    ("exosomas-v-tech", "Exosomas V-Tech con microneedling",
+                     "Exosomas V-Tech de origen italiano, sintéticos y desarrollados en laboratorio, para una regeneración celular avanzada con biotecnología. Se aplican con microneedling (Dermapen)."),
+                ],
+            },
             {
                 "title": "Higiene y exfoliación",
                 "items": [
@@ -103,6 +112,8 @@ CATEGORIES = [
         "faq": [
             ("¿Qué tratamiento facial me conviene?",
              "Depende de tu piel y de lo que quieras mejorar. Para eso está la consulta sin cargo: te vemos en el centro y te recomendamos el tratamiento y la cantidad de sesiones."),
+            ("¿Qué es el facial K-Beauty?",
+             "Un tratamiento facial con productos coreanos: PDRN Cristal y PDRN Bioserum con NAD/NMN y polipéptidos. Busca una piel más elástica y luminosa, con efecto glass skin."),
             ("¿Tratan piel con acné o con rosácea?",
              "Sí. Tenemos protocolos de limpieza específicos para cada caso, y se pueden combinar con alta frecuencia o LED."),
             ("¿Quién hace los peelings y los rellenos?",
@@ -116,7 +127,7 @@ CATEGORIES = [
         "name": "Corporales",
         "nav": "Corporales",
         "title": "Tratamientos corporales en Recoleta | Criolipólisis, HIFU y más | KAM",
-        "desc": "Criolipólisis, HIFU 3D corporal, ultracavitación con radiofrecuencia, ondas de choque y criofrecuencia para grasa localizada, flacidez y celulitis. Av. Santa Fe 1984, Recoleta.",
+        "desc": "Criolipólisis, HIFU 3D corporal, cuidado de manos con PDRN, ultracavitación con radiofrecuencia, ondas de choque y criofrecuencia para grasa localizada, flacidez y celulitis. Av. Santa Fe 1984, Recoleta.",
         "h1": "Tratamientos corporales",
         "h1_em": "con aparatología",
         "lead": "Grasa localizada, flacidez, celulitis. Cada una se trabaja distinto, y muchas veces lo que mejor funciona es combinar dos equipos en la misma sesión.",
@@ -161,6 +172,13 @@ CATEGORIES = [
                      "Pulido con punta de diamante que renueva la piel del cuerpo. Buen complemento antes del verano o después de otros tratamientos."),
                 ],
             },
+            {
+                "title": "Nuevo · Manos",
+                "items": [
+                    ("cuidado-de-manos", "Cuidado de manos con PDRN",
+                     "Tratamiento de varios pasos para la piel de las manos, con radiofrecuencia y los nuevos PDRN Cristal y Bioserum PDRN. Hidrata, devuelve luminosidad y mejora la firmeza de una zona que suele quedar olvidada."),
+                ],
+            },
         ],
         "faq": [
             ("¿Cuántas sesiones de criolipólisis o HIFU necesito?",
@@ -178,16 +196,23 @@ CATEGORIES = [
         "name": "Masajes y relax",
         "nav": "Masajes",
         "title": "Masajes en Recoleta | Descontracturantes, piedras calientes y drenaje | KAM",
-        "desc": "Masajes descontracturantes, relajantes, deportivos, con piedras calientes y maderoterapia, drenaje linfático manual y presoterapia en Av. Santa Fe 1984, Recoleta.",
+        "desc": "Ritual de masaje facial coreano, masajes descontracturantes, relajantes, deportivos, con piedras calientes y maderoterapia, drenaje linfático manual y presoterapia en Av. Santa Fe 1984, Recoleta.",
         "h1": "Masajes y relax",
         "h1_em": "en Recoleta",
         "lead": "Una hora para soltar el cuello y la espalda, o para descansar sin mirar el celular. También drenaje linfático y presoterapia para piernas cansadas.",
-        "summary": "Descontracturantes, piedras calientes, maderoterapia, drenaje linfático y presoterapia.",
+        "summary": "Ritual facial coreano, descontracturantes, piedras calientes, maderoterapia y drenaje linfático.",
         "img": "masaje-piedras",
         "img_alt": "Piedras calientes sobre la espalda durante un masaje",
         "side_img": "masaje-aceite",
         "side_alt": "Profesional aplicando aceite antes de un masaje",
         "groups": [
+            {
+                "title": "Nuevo · Ritual coreano",
+                "items": [
+                    ("ritual-masaje-facial-coreano", "Ritual de masaje facial coreano",
+                     "Un tratamiento de relajación con técnicas de masaje facial coreano: drenaje, relajación profunda y efecto lifting natural. Se potencia con PDRN de salmón, exosomas y aparatología para sumar firmeza y efecto glass skin."),
+                ],
+            },
             {
                 "title": "Masajes",
                 "items": [
@@ -261,6 +286,12 @@ FAQ_HOME = [
 ]
 
 FAQ_EXTRA = [
+    ("¿Qué es el PDRN?",
+     "Es uno de los activos estrella de la cosmética coreana (polidesoxirribonucleótido, de origen salmón). Se usa para regenerar la piel, mejorar la elasticidad y darle luz. Lo usamos en el facial K-Beauty, en el ritual coreano y en el cuidado de manos."),
+    ("¿Qué son los exosomas V-Tech?",
+     "Son exosomas de origen italiano, sintéticos y desarrollados en laboratorio, para una regeneración celular avanzada con biotecnología. Se aplican con microneedling (Dermapen)."),
+    ("¿Puedo llevar los productos PDRN para usar en casa?",
+     "Sí. PDRN Cristal y PDRN Bioserum se pueden sumar a tu rutina para mantener los resultados entre sesiones. Escribinos por WhatsApp y te recomendamos cuál te conviene."),
     ("¿Puedo combinar faciales, corporales y masajes?",
      "Sí, por ejemplo un tratamiento corporal con drenaje linfático, o una limpieza facial con LED. En la consulta armamos la combinación que tenga sentido para vos."),
     ("¿La aparatología está aprobada por ANMAT?",
