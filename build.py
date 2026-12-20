@@ -19,6 +19,24 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 STATIC = os.path.join(ROOT, "static")
 PREVIEW = os.environ.get("PREVIEW") == "1"
+
+# Medición (los mismos IDs que usaba el WordPress)
+GOOGLE_TAG = "GT-PHRCT9W"      # Google tag: envía a GA4 G-CVCFV9SKK3 y Google Ads
+GOOGLE_ADS = "AW-854139684"
+META_PIXEL = "591008942757355"  # dataset "Kam 2023", cuenta publicitaria 1236423500062564
+
+
+def tracking_tags():
+    """GA4 + Google Ads + Meta Pixel. No se cargan en la versión de prueba."""
+    if PREVIEW:
+        return ""
+    return f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GOOGLE_TAG}"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+gtag("js",new Date());gtag("config","{GOOGLE_TAG}");gtag("config","{GOOGLE_ADS}");
+!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+fbq("init","{META_PIXEL}");fbq("track","PageView");
+</script>"""
 TODAY = date.today().isoformat()
 def _asset_version():
     import hashlib
@@ -192,6 +210,7 @@ def head(r, title, desc, path, graph, og_img="og.jpg"):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Jost:wght@400;500&display=swap">
 <link rel="stylesheet" href="{r}css/site.css?v={VERSION}">
 {ld_script(graph)}
+{tracking_tags()}
 </head>"""
 
 

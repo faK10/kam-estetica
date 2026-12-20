@@ -2,6 +2,53 @@
 (function () {
   "use strict";
   var CFG = window.KAM || { root: "", wa: "5491140724128", lead: "" };
+
+  /* ---------- medición: GA4 (gtag) + Meta Pixel (fbq) ---------- */
+  var DEBUG = /[?&]debug_track/.test(location.search) || !window.fbq;
+  function track(ga, gaParams, meta, metaParams, custom) {
+    gaParams = gaParams || {};
+    if (typeof window.gtag === "function") window.gtag("event", ga, gaParams);
+    if (meta && typeof window.fbq === "function") window.fbq(custom ? "trackCustom" : "track", meta, metaParams || {});
+    if (DEBUG && window.console) console.info("[track]", ga, gaParams, meta || "", metaParams || "");
+  }
+  function where(el) {
+    var sec = el.closest("section[id], section.hero, header, footer, .wa-float, .turno-float, .site-nav");
+    if (!sec) return "pagina";
+    if (sec.classList.contains("wa-float") || sec.classList.contains("turno-float")) return "boton_flotante";
+    return sec.id || (sec.classList.contains("hero") ? "hero" : sec.tagName.toLowerCase());
+  }
+  function treatmentName(slug) {
+    var sel = document.getElementById("f-trat");
+    if (!sel || !slug) return slug || "";
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === slug) return sel.options[i].text;
+    return slug;
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a, button");
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    var loc = where(a);
+    if (/wa\.me\//.test(href)) {
+      track("contact", { method: "whatsapp", link_location: loc }, "Contact", { content_name: "WhatsApp", content_category: loc });
+    } else if (href.indexOf("tel:") === 0) {
+      track("contact", { method: "telefono", link_location: loc }, "Contact", { content_name: "Teléfono", content_category: loc });
+    } else if (href.indexOf("mailto:") === 0) {
+      track("contact", { method: "email", link_location: loc }, "Contact", { content_name: "Email", content_category: loc });
+    } else if (/google\.[a-z.]+\/maps|maps\.app\.goo|maps\.google/.test(href) || a.hasAttribute("data-map-load")) {
+      track("find_location", { link_location: loc }, "FindLocation", { content_category: loc });
+    } else if (/#turno$/.test(href) || a.hasAttribute("data-t")) {
+      var t = a.getAttribute("data-t") || "";
+      track("cta_pedir_turno", { treatment: treatmentName(t), link_location: loc }, "PedirTurnoClick", { content_name: treatmentName(t), content_category: loc }, true);
+    } else if (/instagram\.com|facebook\.com/.test(href)) {
+      track("click_red_social", { link_url: href, link_location: loc });
+    }
+  }, true);
+  (function viewContent() {
+    var cat = document.querySelector(".cat-hero h1, main h1");
+    if (!document.querySelector(".cat-body") || !cat) return;
+    var name = cat.textContent.replace(/\s+/g, " ").trim().replace(/\.$/, "");
+    track("view_category", { category: name }, "ViewContent", { content_name: name, content_type: "service_category" });
+  })();
   var doc = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   doc.classList.add("js");
@@ -204,7 +251,6 @@
     done.querySelector("[data-done-title]").innerHTML = "Gracias, " + first.replace(/[<>&"]/g, "") + ".<em> Ya tenemos tu pedido.</em>";
     done.querySelector("[data-done-wa]").href = "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent(waText(d));
     done.focus();
-    if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { method: "form" });
   }
 
   form.addEventListener("submit", function (ev) {
@@ -220,7 +266,12 @@
     submitBtn.disabled = true;
     submitBtn.textContent = "Enviando…";
     var attempt = onPreview ? sendFormSubmit(d) : sendPHP(d).catch(function () { return sendFormSubmit(d); });
-    attempt.then(function () { showDone(d); }).catch(function () {
+    attempt.then(function () {
+      var name = d.tratamiento || "Sin definir";
+      track("generate_lead", { method: "formulario_turno", treatment: name, treatment_category: d.categoria, preferred_days: d.dias, preferred_time: d.franja },
+        "Lead", { content_name: name, content_category: d.categoria || "pedido_de_turno" });
+      showDone(d);
+    }).catch(function () {
       statusEl.innerHTML = 'No pudimos enviar el pedido. Probá de nuevo o <a href="https://wa.me/' + CFG.wa +
         "?text=" + encodeURIComponent(waText(d)) + '" target="_blank" rel="noopener">mandalo por WhatsApp</a>.';
     }).then(function () {
