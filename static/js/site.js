@@ -7,6 +7,9 @@
   var DEBUG = /[?&]debug_track/.test(location.search) || !window.fbq;
   function track(ga, gaParams, meta, metaParams, custom) {
     gaParams = gaParams || {};
+    var ver = document.body.classList.contains("page-v2") ? "v2" : "v1";
+    gaParams.site_version = ver;
+    if (meta) { metaParams = metaParams || {}; metaParams.site_version = ver; }
     if (typeof window.gtag === "function") window.gtag("event", ga, gaParams);
     if (meta && typeof window.fbq === "function") window.fbq(custom ? "trackCustom" : "track", meta, metaParams || {});
     if (DEBUG && window.console) console.info("[track]", ga, gaParams, meta || "", metaParams || "");
@@ -200,8 +203,8 @@
 
   function waText(d) {
     var t = "Hola KAM, soy " + d.nombre + ". Quiero pedir un turno para: " + d.tratamiento + ".";
-    t += "\nDías: " + d.dias + ". Horario: " + d.franja + ".";
-    t += "\nPrimera vez en KAM: " + d.primera_vez + ".";
+    if (form.querySelector("[name=dias]")) t += "\nDías: " + d.dias + ". Horario: " + d.franja + ".";
+    if (d.primera_vez) t += "\nPrimera vez en KAM: " + d.primera_vez + ".";
     if (d.mensaje) t += "\n" + d.mensaje;
     return t;
   }

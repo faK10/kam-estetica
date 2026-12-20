@@ -826,6 +826,173 @@ def llms_txt():
 
 # ---------------------------------------------------------------- build
 
+# ---------------------------------------------------------------- v2 (landing de conversión)
+
+V2_TOP = [
+    ("exosomas-v-tech", "Facial Longevity", "Exosomas V-Tech, NAD+ y péptidos.", "piel-luz", "Premium"),
+    ("facial-k-beauty-pdrn", "Facial K-Beauty", "PDRN coreano. Efecto glass skin.", "kbeauty", "Nuevo"),
+    ("limpieza-facial-profunda", "Limpieza profunda", "Piel limpia, sin irritar.", "facial-arcilla", ""),
+    ("hifu-facial", "HIFU 3D facial", "Efecto lifting sin cirugía.", "facial-aparato", ""),
+    ("criolipolisis", "Criolipólisis", "Reducí grasa localizada con frío.", "corporal-espalda", ""),
+    ("ritual-masaje-facial-coreano", "Ritual coreano", "Drenaje, relax y efecto lifting.", "masaje-aceite", "Nuevo"),
+]
+V2_REVIEWS = ["Carola G.", "Nadia M.", "Lore C."]
+
+
+def turno_v2(r):
+    return f"""
+<section class="v2-form" id="turno" aria-labelledby="turno-title">
+  <div class="wrap v2-form-grid">
+    <div>
+      <h2 id="turno-title" class="display">Pedí tu turno.</h2>
+      <p class="v2-sub">Te confirmamos por WhatsApp.</p>
+    </div>
+    <form class="form v2-fields" data-turno-form novalidate>
+      <div class="field">
+        <label for="f-nombre">Nombre</label>
+        <input id="f-nombre" name="nombre" type="text" autocomplete="name" required maxlength="80">
+      </div>
+      <div class="field">
+        <label for="f-tel">WhatsApp</label>
+        <input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="11 2345 6789">
+      </div>
+      <div class="field">
+        <label for="f-trat">Tratamiento</label>
+        <select id="f-trat" name="tratamiento" required>{treatment_options()}</select>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="f-empresa">No completar</label>
+        <input id="f-empresa" name="empresa" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button class="btn btn-light btn-block" type="submit" data-submit>Quiero mi turno</button>
+      <p class="form-status" role="status" aria-live="polite" data-status></p>
+    </form>
+    <div class="form-done" hidden data-done tabindex="-1">
+      <h3 class="display" data-done-title>Gracias.</h3>
+      <p>Te escribimos por WhatsApp para confirmar.</p>
+      <a class="btn btn-light" href="#" target="_blank" rel="noopener" data-done-wa>Escribir ahora por WhatsApp</a>
+    </div>
+  </div>
+</section>"""
+
+
+def page_v2():
+    r = "../"
+    cards = "".join(f"""
+      <li class="v2-card">
+        <a href="#turno" data-t="{slug}">
+          <span class="v2-card-img">{img(r, im, name, sizes='(min-width: 900px) 30vw, 50vw')}</span>
+          {f'<span class="v2-tag">{tag}</span>' if tag else ''}
+          <span class="v2-card-name">{name}</span>
+          <span class="v2-card-text">{text}</span>
+          <span class="v2-card-cta">Pedir turno →</span>
+        </a>
+      </li>""" for slug, name, text, im, tag in V2_TOP)
+    revs = {n: t for n, w, t in REVIEWS}
+    quotes = "".join(f"""
+        <figure class="v2-quote">{stars()}<blockquote><p>{e(revs[n])}</p></blockquote><figcaption>{e(n)}</figcaption></figure>"""
+        for n in V2_REVIEWS if n in revs)
+    total = sum(len(g["items"]) for c in CATEGORIES for g in c["groups"])
+    h = head(r, "KAM Estética Recoleta | Pedí tu turno",
+             "Centro de estética en Recoleta. Facial Longevity, K-Beauty, HIFU, criolipólisis y masajes. 4,8 en Google. Primera consulta sin cargo.",
+             "", [ld_business(False)])
+    # la v2 es una prueba: nunca se indexa
+    h = h.replace('<meta name="robots" content="index, follow, max-image-preview:large">',
+                  '<meta name="robots" content="noindex, nofollow">')
+    return f"""{h}
+<body class="page-home page-v2">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="KAM Estética Recoleta, inicio">
+      <img class="logo-dark" src="{r}img/logo-{LOGO}.svg" alt="KAM Recoleta" width="{LOGO_W}" height="{LOGO_H}">
+      <img class="logo-light" src="{r}img/logo-{LOGO}-light.svg" alt="" width="{LOGO_W}" height="{LOGO_H}" aria-hidden="true">
+    </a>
+    <div class="v2-head-actions">
+      <a class="v2-head-wa" href="{wa_link()}" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-sm header-cta" href="#turno">Pedir turno</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero v2-hero" aria-labelledby="hero-title">
+    <div class="hero-media" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="metadata" poster="{r}img/hero-video-poster.webp" data-hero-video>
+        <source src="{r}video/hero.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="wrap hero-content">
+      <h1 id="hero-title" class="display hero-title">Tu mejor piel,<br><em>en Recoleta.</em></h1>
+      <p class="v2-hero-sub">Primera consulta sin cargo.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#turno">Pedir turno</a>
+        <a class="btn btn-ghost-light" href="{wa_link()}" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <a class="hero-rating" href="#opiniones"><strong>{BIZ['rating']}</strong> {stars()} <span>{BIZ['reviews']} reseñas en Google</span></a>
+    </div>
+  </section>
+
+  <ul class="v2-trust wrap" aria-label="Por qué KAM">
+    <li><strong>{BIZ['rating']} ★</strong> en Google</li>
+    <li><strong>Consulta</strong> sin cargo</li>
+    <li><strong>Equipos</strong> ANMAT</li>
+    <li><strong>Subte D</strong> a 2 cuadras</li>
+  </ul>
+
+  <section class="v2-section wrap" id="tratamientos" aria-labelledby="trat-title">
+    <h2 id="trat-title" class="display">Los más pedidos.</h2>
+    <p class="v2-sub">Elegí uno y pedí tu turno.</p>
+    <ul class="v2-cards">{cards}
+    </ul>
+    <a class="link-arrow" href="{r}tratamientos-faciales/">Ver los {total} tratamientos</a>
+  </section>
+
+  <section class="v2-premium" id="longevity" aria-labelledby="lon-title">
+    <div class="wrap v2-premium-grid">
+      <div>
+        <p class="eyebrow eyebrow-light"><span class="badge-premium">Premium</span></p>
+        <h2 id="lon-title" class="display">La nueva era de la<em> regeneración celular.</em></h2>
+        <p class="v2-sub">Exosomas V-Tech con Dermapen, NAD+ y péptidos. Pioneros desde 2025.</p>
+        <a class="btn btn-light" href="#turno" data-t="exosomas-v-tech">Quiero el Facial Longevity</a>
+      </div>
+      <div class="v2-premium-img">{img(r, 'serum', 'Aplicación de sérum con gotero', sizes='(min-width: 900px) 40vw, 100vw')}</div>
+    </div>
+  </section>
+
+  <section class="v2-section wrap" id="opiniones" aria-labelledby="op-title">
+    <h2 id="op-title" class="display">{BIZ['rating']} de 5,<em> {BIZ['reviews']} reseñas.</em></h2>
+    <div class="v2-quotes">{quotes}
+    </div>
+  </section>
+
+  <section class="v2-section wrap" aria-labelledby="steps-title">
+    <h2 id="steps-title" class="display">Así de simple.</h2>
+    <ol class="v2-steps">
+      <li><span>1</span>Pedís tu turno</li>
+      <li><span>2</span>Consulta sin cargo</li>
+      <li><span>3</span>Empezás tu tratamiento</li>
+    </ol>
+  </section>
+{turno_v2(r)}
+</main>
+<footer class="v2-footer">
+  <div class="wrap v2-footer-row">
+    <img src="{r}img/logo-{LOGO}-light.svg" alt="KAM Recoleta" width="{LOGO_W}" height="{LOGO_H}" loading="lazy">
+    <p>{BIZ['street']}, Recoleta · {BIZ['hours_text']}</p>
+    <p><a href="{BIZ['maps']}" target="_blank" rel="noopener">Cómo llegar</a> · <a href="tel:{BIZ['phone_tel']}">{BIZ['phone_display']}</a> · <a href="{BIZ['instagram']}" target="_blank" rel="noopener">Instagram</a></p>
+  </div>
+</footer>
+<nav class="v2-bar" aria-label="Acciones rápidas">
+  <a href="{wa_link()}" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="#turno" class="v2-bar-main">Pedir turno</a>
+</nav>
+{'<div class="preview-badge">Prueba · v2</div>' if PREVIEW else ''}
+<script>window.KAM={{root:"{r}",wa:"{BIZ['wa']}",lead:"{LEAD_EMAIL}"}};</script>
+<script src="{r}js/site.js?v={VERSION}" defer></script>
+</body>
+</html>"""
+
+
 def write(path, content):
     full = os.path.join(DIST, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -842,6 +1009,7 @@ def main():
         write(f"{c['slug']}/index.html", page_category(c))
     write("preguntas-frecuentes/index.html", page_faq())
     write("404.html", page_404())
+    write("v2/index.html", page_v2())
     write("sitemap.xml", sitemap())
     write("robots.txt", robots())
     write("llms.txt", llms_txt())
