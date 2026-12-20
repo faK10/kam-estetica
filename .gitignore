@@ -1,0 +1,6 @@
+dist/
+raw/
+__pycache__/
+.DS_Store
+*.pem
+id_*

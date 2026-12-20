@@ -1,0 +1,35 @@
+name: Publicar en SiteGround (kamestetica.com)
+
+# Manual a propósito: se corre desde la pestaña Actions o con
+#   gh workflow run deploy-siteground.yml
+# Necesita estos secretos en el repo:
+#   SG_HOST      host SSH de SiteGround (ej: ssh.kamestetica.com o la IP)
+#   SG_USER      usuario SSH (ej: u123-abcdef)
+#   SG_PORT      puerto SSH (SiteGround usa 18765)
+#   SG_SSH_KEY   clave privada cuya pública está cargada en SiteGround
+#   SG_PATH      carpeta pública (ej: www/kamestetica.com/public_html)
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: php -l static/send.php
+      - name: Generar sitio de producción
+        run: python3 build.py
+      - name: Configurar SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SG_SSH_KEY }}" > ~/.ssh/sg
+          chmod 600 ~/.ssh/sg
+          ssh-keyscan -p "${{ secrets.SG_PORT }}" "${{ secrets.SG_HOST }}" >> ~/.ssh/known_hosts
+      - name: Subir archivos (sin borrar nada del servidor)
+        run: |
+          rsync -avz --checksum \
+            -e "ssh -i ~/.ssh/sg -p ${{ secrets.SG_PORT }}" \
+            dist/ "${{ secrets.SG_USER }}@${{ secrets.SG_HOST }}:${{ secrets.SG_PATH }}/"

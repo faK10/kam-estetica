@@ -1,0 +1,223 @@
+/* KAM Estética Recoleta: comportamiento del sitio. Sin dependencias. */
+(function () {
+  "use strict";
+  var CFG = window.KAM || { root: "", wa: "5491140724128", lead: "" };
+  var doc = document.documentElement;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  doc.classList.add("js");
+
+  /* ---------- header */
+  var header = document.querySelector("[data-header]");
+  var isHome = document.body.classList.contains("page-home");
+  var waFloat = document.querySelector(".wa-float");
+  function onScroll() {
+    if (!header) return;
+    header.classList.toggle("is-solid", !isHome || window.scrollY > 40);
+    if (waFloat && isHome) waFloat.classList.toggle("is-hidden", window.scrollY < window.innerHeight * 0.6);
+  }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------- menú mobile */
+  var menuBtn = document.querySelector("[data-menu-btn]");
+  var menu = document.querySelector("[data-menu]");
+  function setMenu(open) {
+    if (!menuBtn || !menu) return;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menu.hidden = !open;
+    document.body.classList.toggle("menu-open", open);
+  }
+  if (menuBtn) {
+    menuBtn.addEventListener("click", function () {
+      setMenu(menuBtn.getAttribute("aria-expanded") !== "true");
+    });
+    menu.addEventListener("click", function (ev) {
+      if (ev.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") setMenu(false);
+    });
+  }
+
+  /* ---------- video del hero */
+  var video = document.querySelector("[data-hero-video]");
+  if (video) {
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (reduceMotion || saveData) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    }
+  }
+
+  /* ---------- links "pedir turno para X" */
+  var select = document.getElementById("f-trat");
+  document.addEventListener("click", function (ev) {
+    var link = ev.target.closest("[data-t]");
+    if (!link || !select) return;
+    var value = link.getAttribute("data-t");
+    if (select.querySelector('option[value="' + value + '"]')) select.value = value;
+  });
+  var params = new URLSearchParams(location.search);
+  if (select && params.get("t") && select.querySelector('option[value="' + params.get("t") + '"]')) {
+    select.value = params.get("t");
+  }
+
+  /* ---------- mapa: se carga recién cuando la persona lo pide */
+  var mapBtn = document.querySelector("[data-map-load]");
+  if (mapBtn) {
+    mapBtn.addEventListener("click", function () {
+      var iframe = document.createElement("iframe");
+      iframe.src = mapBtn.getAttribute("data-src");
+      iframe.title = "Mapa: KAM Estética, Av. Santa Fe 1984, Recoleta";
+      iframe.loading = "lazy";
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      iframe.allowFullscreen = true;
+      mapBtn.replaceWith(iframe);
+    });
+  }
+
+  /* ---------- aparición suave al hacer scroll */
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    var targets = document.querySelectorAll(
+      ".intro-media, .area, .review, .steps li, .tecno-img, .others-grid, .datos"
+    );
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    targets.forEach(function (el, i) {
+      el.setAttribute("data-reveal", "");
+      el.style.transitionDelay = (el.matches(".review, .area, .steps li") ? (i % 3) * 80 : 0) + "ms";
+      io.observe(el);
+    });
+  }
+
+  /* ---------- formulario de turno */
+  var form = document.querySelector("[data-turno-form]");
+  if (!form) return;
+  var startedAt = Math.floor(Date.now() / 1000);
+  var statusEl = form.querySelector("[data-status]");
+  var submitBtn = form.querySelector("[data-submit]");
+  var done = document.querySelector("[data-done]");
+  var onPreview = /github\.io$|localhost$|127\.0\.0\.1$/.test(location.hostname);
+
+  function fieldError(input, msg) {
+    var wrap = input.closest(".field");
+    wrap.classList.add("has-error");
+    var p = wrap.querySelector(".field-error");
+    if (!p) { p = document.createElement("p"); p.className = "field-error"; wrap.appendChild(p); }
+    p.textContent = msg;
+  }
+  function clearErrors() {
+    form.querySelectorAll(".has-error").forEach(function (w) { w.classList.remove("has-error"); });
+    form.querySelectorAll(".field-error").forEach(function (p) { p.remove(); });
+    statusEl.textContent = "";
+  }
+
+  function collect() {
+    var fd = new FormData(form);
+    var trat = select.options[select.selectedIndex];
+    return {
+      nombre: (fd.get("nombre") || "").trim(),
+      telefono: (fd.get("telefono") || "").trim(),
+      email: (fd.get("email") || "").trim(),
+      tratamiento: trat && trat.value ? trat.text : "",
+      categoria: trat && trat.parentNode.tagName === "OPTGROUP" ? trat.parentNode.label : "",
+      dias: fd.getAll("dias").join(", ") || "Cualquiera",
+      franja: fd.get("franja") || "",
+      primera_vez: fd.get("primera_vez") || "",
+      mensaje: (fd.get("mensaje") || "").trim(),
+      pagina: location.pathname,
+      empresa: fd.get("empresa") || "",
+      _t: String(startedAt)
+    };
+  }
+
+  function validate(d) {
+    var ok = true;
+    if (d.nombre.length < 2) { fieldError(form.nombre, "Contanos tu nombre."); ok = false; }
+    if (d.telefono.replace(/\D/g, "").length < 8) { fieldError(form.telefono, "Necesitamos un celular para confirmarte el turno."); ok = false; }
+    if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { fieldError(form.email, "Revisá el email, o dejalo vacío."); ok = false; }
+    if (!d.tratamiento) { fieldError(select, "Elegí un tratamiento, o la consulta sin cargo."); ok = false; }
+    return ok;
+  }
+
+  function waText(d) {
+    var t = "Hola KAM, soy " + d.nombre + ". Quiero pedir un turno para: " + d.tratamiento + ".";
+    t += "\nDías: " + d.dias + ". Horario: " + d.franja + ".";
+    t += "\nPrimera vez en KAM: " + d.primera_vez + ".";
+    if (d.mensaje) t += "\n" + d.mensaje;
+    return t;
+  }
+
+  function sendPHP(d) {
+    var body = new URLSearchParams();
+    Object.keys(d).forEach(function (k) { body.append(k, d[k]); });
+    return fetch(CFG.root + "send.php", {
+      method: "POST", body: body, headers: { Accept: "application/json" }
+    }).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function (j) { if (!j.ok) throw new Error(j.error || "php"); return j; });
+  }
+
+  function sendFormSubmit(d) {
+    if (!CFG.lead) return Promise.reject(new Error("sin destino"));
+    var payload = {
+      _subject: "Pedido de turno: " + d.tratamiento + " · " + d.nombre,
+      _template: "table",
+      _captcha: "false",
+      Nombre: d.nombre,
+      Celular: d.telefono,
+      Email: d.email || "-",
+      Tratamiento: d.tratamiento + (d.categoria ? " (" + d.categoria + ")" : ""),
+      Dias: d.dias,
+      Horario: d.franja,
+      "Primera vez": d.primera_vez,
+      Mensaje: d.mensaje || "-",
+      Pagina: d.pagina
+    };
+    if (d.email) payload._replyto = d.email;
+    return fetch("https://formsubmit.co/ajax/" + CFG.lead, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (String(j.success) !== "true") throw new Error(j.message || "formsubmit");
+      return j;
+    });
+  }
+
+  function showDone(d) {
+    form.hidden = true;
+    done.hidden = false;
+    var first = d.nombre.split(" ")[0];
+    done.querySelector("[data-done-title]").innerHTML = "Gracias, " + first.replace(/[<>&"]/g, "") + ".<em> Ya tenemos tu pedido.</em>";
+    done.querySelector("[data-done-wa]").href = "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent(waText(d));
+    done.focus();
+    if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { method: "form" });
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    clearErrors();
+    var d = collect();
+    if (d.empresa) { showDone(d); return; }
+    if (!validate(d)) {
+      var firstErr = form.querySelector(".has-error input, .has-error select");
+      if (firstErr) firstErr.focus();
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Enviando…";
+    var attempt = onPreview ? sendFormSubmit(d) : sendPHP(d).catch(function () { return sendFormSubmit(d); });
+    attempt.then(function () { showDone(d); }).catch(function () {
+      statusEl.innerHTML = 'No pudimos enviar el pedido. Probá de nuevo o <a href="https://wa.me/' + CFG.wa +
+        "?text=" + encodeURIComponent(waText(d)) + '" target="_blank" rel="noopener">mandalo por WhatsApp</a>.';
+    }).then(function () {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Enviar pedido de turno";
+    });
+  });
+})();
