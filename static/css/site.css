@@ -94,7 +94,7 @@ h2.display { font-size: clamp(2.1rem, 4.6vw, 3.9rem); max-width: 18ch; }
 .site-header.is-solid { background: rgba(255, 255, 255, .94); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--linea); }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 2rem; }
 .brand { display: block; position: relative; }
-.brand img { width: 150px; height: auto; }
+.brand img { width: 168px; height: auto; }
 .brand .logo-light { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
 .brand .logo-dark { transition: opacity .3s; }
 .nav { margin-left: auto; }
@@ -530,3 +530,19 @@ section { position: relative; }
 .turno-float:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -10px rgba(27, 117, 188, .85); }
 .turno-float.is-hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
 body.menu-open .turno-float, body.menu-open .wa-float { opacity: 0; pointer-events: none; }
+
+/* selector de logo (solo versión de prueba) */
+.logo-switch {
+  position: fixed; left: 50%; transform: translateX(-50%); top: calc(var(--header-h) + .6rem); z-index: 60;
+  display: flex; align-items: center; gap: .3rem; padding: .35rem .4rem .35rem .9rem;
+  background: rgba(13, 13, 13, .92); color: #fff; border-radius: 999px; font: 500 .8rem/1 var(--sans);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .6);
+}
+.logo-switch span { letter-spacing: .12em; text-transform: uppercase; margin-right: .35rem; opacity: .75; white-space: nowrap; }
+.logo-switch .ls-badge { opacity: 1; padding: .45rem .7rem; margin-right: .6rem; border-radius: 999px; background: var(--azul-oscuro); font-size: .7rem; }
+.logo-switch button {
+  min-width: 2.75rem; height: 2.75rem; padding: 0 .8rem; border: 0; border-radius: 999px;
+  background: transparent; color: #fff; font: inherit; cursor: pointer;
+}
+.logo-switch button[aria-pressed="true"] { background: var(--azul-grad); }
+@media (max-width: 700px) { .logo-switch .ls-badge { display: none; } .logo-switch button { min-width: 2.5rem; padding: 0 .6rem; } }

@@ -20,6 +20,12 @@ DIST = os.path.join(ROOT, "dist")
 STATIC = os.path.join(ROOT, "static")
 PREVIEW = os.environ.get("PREVIEW") == "1"
 
+# Logo: versión prolija del actual (tools/logos.py). En la versión de prueba
+# hay un selector para comparar v1, v2, v3 y el original.
+LOGO = "v1"
+LOGO_W, LOGO_H = 522, 144
+
+
 # Medición (los mismos IDs que usaba el WordPress)
 GOOGLE_TAG = "GT-PHRCT9W"      # Google tag: envía a GA4 G-CVCFV9SKK3 y Google Ads
 GOOGLE_ADS = "AW-854139684"
@@ -224,8 +230,8 @@ def header(r, active=""):
 <header class="site-header" data-header>
   <div class="wrap header-inner">
     <a class="brand" href="{r}" aria-label="KAM Estética Recoleta, inicio">
-      <img class="logo-dark" src="{r}img/logo-kam.svg" alt="KAM Recoleta" width="523" height="185">
-      <img class="logo-light" src="{r}img/logo-kam-light.svg" alt="" width="523" height="185" aria-hidden="true">
+      <img class="logo-dark" data-logo="dark" src="{r}img/logo-{LOGO}.svg" alt="KAM Recoleta" width="{LOGO_W}" height="{LOGO_H}">
+      <img class="logo-light" data-logo="light" src="{r}img/logo-{LOGO}-light.svg" alt="" width="{LOGO_W}" height="{LOGO_H}" aria-hidden="true">
     </a>
     <nav class="nav" aria-label="Principal">
       <ul>
@@ -373,12 +379,17 @@ def contacto(r):
 
 def footer(r):
     cats = "".join(f'<li><a href="{r}{c["slug"]}/">{c["h1"]}</a></li>' for c in CATEGORIES)
-    preview_badge = '<div class="preview-badge">Versión de prueba</div>' if PREVIEW else ""
+    preview_badge = ('<div class="logo-switch" role="group" aria-label="Probar versiones del logo">'
+                     '<span class="ls-badge">Versión de prueba</span><span>Logo</span>'
+                     '<button type="button" data-logo-v="v1" aria-pressed="true">1</button>'
+                     '<button type="button" data-logo-v="v2" aria-pressed="false">2</button>'
+                     '<button type="button" data-logo-v="v3" aria-pressed="false">3</button>'
+                     '<button type="button" data-logo-v="kam" aria-pressed="false">Actual</button></div>') if PREVIEW else ""
     return f"""
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <img src="{r}img/logo-kam-light.svg" alt="KAM Recoleta" width="523" height="185" loading="lazy">
+      <img data-logo="light" src="{r}img/logo-{LOGO}-light.svg" alt="KAM Recoleta" width="{LOGO_W}" height="{LOGO_H}" loading="lazy">
       <p>Centro de estética integral en Recoleta, Buenos Aires.</p>
     </div>
     <nav aria-label="Tratamientos"><p class="footer-title">Tratamientos</p><ul>{cats}<li><a href="{r}preguntas-frecuentes/">Preguntas frecuentes</a></li></ul></nav>

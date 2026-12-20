@@ -3,6 +3,32 @@
   "use strict";
   var CFG = window.KAM || { root: "", wa: "5491140724128", lead: "" };
 
+  /* ---------- selector de logo (versión de prueba) ---------- */
+  (function logoSwitch() {
+    var box = document.querySelector(".logo-switch");
+    if (!box) return;
+    var files = { v1: ["logo-v1.svg", "logo-v1-light.svg"], v2: ["logo-v2.svg", "logo-v2-light.svg"],
+      v3: ["logo-v3.svg", "logo-v3-light.svg"], kam: ["logo-kam.svg", "logo-kam-light.svg"] };
+    function apply(v) {
+      if (!files[v]) return;
+      document.querySelectorAll("img[data-logo]").forEach(function (img) {
+        img.src = CFG.root + "img/" + files[v][img.getAttribute("data-logo") === "light" ? 1 : 0];
+      });
+      box.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-logo-v") === v));
+      });
+      try { localStorage.setItem("kamLogo", v); } catch (e) {}
+    }
+    var fromUrl = (location.search.match(/[?&]logo=(v[123]|kam)/) || [])[1];
+    var saved = null;
+    try { saved = localStorage.getItem("kamLogo"); } catch (e) {}
+    if (fromUrl || saved) apply(fromUrl || saved);
+    box.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-logo-v]");
+      if (b) apply(b.getAttribute("data-logo-v"));
+    });
+  })();
+
   /* ---------- medición: GA4 (gtag) + Meta Pixel (fbq) ---------- */
   var DEBUG = /[?&]debug_track/.test(location.search) || !window.fbq;
   function track(ga, gaParams, meta, metaParams, custom) {
