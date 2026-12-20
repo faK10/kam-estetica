@@ -493,3 +493,26 @@ section { position: relative; }
 @media (max-width: 560px) { .pl-row { grid-template-columns: 1fr; } .pl-row dt { padding-top: 0; } }
 @media (max-width: 900px) { .tecno-img { position: static; } }
 .brands li.more { border-color: transparent; padding-inline: .2rem; color: var(--azul-claro); }
+
+/* bloque estrella Longevity */
+.longevity { background: #05080c; color: #fff; padding-block: clamp(4.5rem, 10vw, 8rem); overflow: hidden; }
+.longevity::before {
+  content: ""; position: absolute; width: 60vw; height: 60vw; right: -20vw; top: -25vw; border-radius: 50%;
+  background: radial-gradient(circle, rgba(41, 171, 226, .22), transparent 65%); pointer-events: none;
+}
+.longevity-grid { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.longevity h2 { font-size: clamp(2.3rem, 5vw, 4.4rem); max-width: 14ch; margin-bottom: 1.6rem; }
+.longevity h2 em { background: var(--azul-grad); -webkit-background-clip: text; background-clip: text; color: transparent; filter: brightness(1.25); }
+.badge-premium { display: inline-block; margin-right: .6rem; padding: .35rem .7rem; border-radius: 999px; background: var(--azul-grad); color: #fff; letter-spacing: .14em; }
+.lon-lead { font-size: clamp(1.12rem, 1.5vw, 1.3rem); color: #fff; max-width: 48ch; }
+.longevity-text > p:not(.eyebrow):not(.lon-lead) { color: rgba(255, 255, 255, .78); max-width: 54ch; }
+.lon-steps { margin: 2rem 0 2.2rem; display: grid; gap: 0; border-top: 1px solid var(--linea-clara); }
+.lon-steps li { display: grid; grid-template-columns: 2.6rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--linea-clara); color: rgba(255, 255, 255, .72); font-size: .97rem; }
+.lon-steps span { font: 500 1.5rem/1 var(--serif); color: var(--azul-claro); }
+.lon-steps strong { display: block; color: #fff; font-weight: 600; margin-bottom: .15rem; }
+.longevity-media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+@media (max-width: 900px) {
+  .longevity-grid { grid-template-columns: 1fr; }
+  .longevity-media { order: -1; }
+  .longevity-media img { aspect-ratio: 16 / 10; }
+}

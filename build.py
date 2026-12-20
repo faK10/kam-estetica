@@ -20,7 +20,16 @@ DIST = os.path.join(ROOT, "dist")
 STATIC = os.path.join(ROOT, "static")
 PREVIEW = os.environ.get("PREVIEW") == "1"
 TODAY = date.today().isoformat()
-VERSION = TODAY.replace("-", "")
+def _asset_version():
+    import hashlib
+    h = hashlib.sha1()
+    for f in ("css/site.css", "js/site.js"):
+        with open(os.path.join(STATIC, f), "rb") as fh:
+            h.update(fh.read())
+    return h.hexdigest()[:10]
+
+
+VERSION = _asset_version()
 
 e = html.escape
 
@@ -372,6 +381,36 @@ def footer(r):
 </html>"""
 
 
+def longevity(r, link_page):
+    """Bloque estrella: Facial Longevity con exosomas V-Tech."""
+    more = (f'<a class="btn btn-ghost-light" href="{r}tratamientos-faciales/#exosomas-v-tech">Ver el tratamiento</a>'
+            if link_page else
+            f'<a class="btn btn-ghost-light" href="{wa_link("Hola, quiero consultar por el Facial Longevity con exosomas V-Tech.")}" target="_blank" rel="noopener">Consultar por WhatsApp</a>')
+    return f"""
+  <section class="longevity" id="longevity" aria-labelledby="lon-title">
+    <div class="wrap longevity-grid">
+      <div class="longevity-text">
+        <p class="eyebrow eyebrow-light"><span class="badge-premium">Premium</span> Facial Longevity</p>
+        <h2 id="lon-title" class="display">La nueva era de la<em> regeneración celular.</em></h2>
+        <p class="lon-lead">Desde 2025 trabajamos con exosomas V-Tech, una línea italiana premium de exosomas sintetizados en laboratorio. Fuimos pioneros en traer la longevidad a la estética, y es lo que viene.</p>
+        <p>Los exosomas son vesículas diminutas, como pequeñas burbujas, que llevan señales a las células de la dermis para estimular su regeneración. Por eso nunca los aplicamos sobre una piel sin preparar: un activo de este nivel sobre una piel sucia no tiene sentido.</p>
+        <ol class="lon-steps">
+          <li><span>1</span><div><strong>Limpieza profunda</strong>Siempre primero. La piel tiene que estar limpia, sana y tratada.</div></li>
+          <li><span>2</span><div><strong>Exosomas V-Tech con Dermapen</strong>Microneedling para que el activo llegue a la dermis.</div></li>
+          <li><span>3</span><div><strong>NAD+, NMN y péptidos</strong>Los activos de longevidad que hoy se buscan en todo el mundo, incorporados a nuestros protocolos.</div></li>
+        </ol>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#turno" data-t="exosomas-v-tech">Pedir turno Longevity</a>
+          {more}
+        </div>
+      </div>
+      <div class="longevity-media">
+        {img(r, 'serum', 'Aplicación de un sérum con gotero sobre el rostro', sizes='(min-width: 900px) 40vw, 100vw')}
+      </div>
+    </div>
+  </section>"""
+
+
 def faq_list(items):
     return "".join(
         f'<details class="faq-item"><summary><span>{e(q)}</span></summary><p>{e(a)}</p></details>'
@@ -412,7 +451,6 @@ def page_home():
     total = sum(len(g["items"]) for c in CATEGORIES for g in c["groups"])
     novedades = [
         ("tratamientos-faciales", "facial-k-beauty-pdrn", "Facial K-Beauty con PDRN", "PDRN Cristal y Bioserum con NAD/NMN y polipéptidos. Efecto glass skin."),
-        ("tratamientos-faciales", "exosomas-v-tech", "Exosomas V-Tech", "Origen italiano, biotecnología, aplicados con microneedling (Dermapen)."),
         ("tratamiento-relax", "ritual-masaje-facial-coreano", "Ritual de masaje facial coreano", "Drenaje, relajación profunda y efecto lifting, con PDRN y exosomas."),
         ("tratamientos-corporales", "cuidado-de-manos", "Cuidado de manos con PDRN", "Varios pasos con radiofrecuencia y los nuevos PDRN."),
     ]
@@ -426,7 +464,7 @@ def page_home():
     }, ld_faq(FAQ_HOME)]
 
     body = f"""{head(r, "KAM Estética Recoleta | Faciales, corporales y masajes en Av. Santa Fe 1984",
-            "Centro de estética en Recoleta: facial K-Beauty con PDRN, exosomas, limpieza facial, HIFU, criolipólisis, radiofrecuencia y masajes. 4,8 en Google con 115 reseñas. Primera consulta sin cargo. Lun a vie de 10 a 19 h.",
+            "Centro de estética en Recoleta: Facial Longevity con exosomas V-Tech, K-Beauty con PDRN, limpieza facial, HIFU, criolipólisis, radiofrecuencia y masajes. 4,8 en Google con 115 reseñas. Primera consulta sin cargo. Lun a vie de 10 a 19 h.",
             "", graph)}
 <body class="page-home">
 {header(r, "home")}
@@ -441,7 +479,7 @@ def page_home():
       <p class="eyebrow eyebrow-light">Centro de estética · Recoleta, Buenos Aires</p>
       <h1 id="hero-title" class="display hero-title">Estética en Recoleta,<br><em>sin apuro.</em></h1>
       <div class="hero-bottom">
-        <p class="hero-lead">Faciales, aparatología corporal, masajes y lo nuevo en skin care coreano, en Av. Santa Fe 1984. La primera consulta no se cobra: vemos tu piel o la zona que te preocupa y te decimos qué conviene hacer. Y qué no.</p>
+        <p class="hero-lead">Faciales de regeneración celular, aparatología corporal, masajes y skin care coreano, en Av. Santa Fe 1984. La primera consulta no se cobra: vemos tu piel o la zona que te preocupa y te decimos qué conviene hacer. Y qué no.</p>
         <div class="hero-actions">
           <a class="btn btn-light" href="#turno">Pedir turno</a>
           <a class="btn btn-ghost-light" href="{wa_link()}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
@@ -456,6 +494,7 @@ def page_home():
   <div class="marquee" aria-hidden="true">
     <ul class="marquee-track">{marquee}{marquee}</ul>
   </div>
+{longevity(r, True)}
 
   <section class="novedad" aria-labelledby="nov-title">
     <div class="wrap novedad-grid">
@@ -466,7 +505,7 @@ def page_home():
       <div class="novedad-text">
         <p class="eyebrow">Nuevo en KAM</p>
         <h2 id="nov-title" class="display">Llegó el skin care coreano<em> a Recoleta.</em></h2>
-        <p>Sumamos activos de la cosmética coreana, como el PDRN, y exosomas de biotecnología italiana. Por el lanzamiento hay promociones especiales: preguntanos por WhatsApp.</p>
+        <p>Sumamos los activos estrella de la cosmética coreana, como el PDRN. Por el lanzamiento hay promociones especiales: preguntanos por WhatsApp.</p>
         <ul class="nov-list">{nov_html}
         </ul>
         <p class="nov-note">PDRN Cristal y PDRN Bioserum también los podés llevar para tu rutina en casa, así mantenés los resultados entre sesiones.</p>
@@ -611,6 +650,7 @@ def page_category(cat):
     </div>
   </section>
 
+{longevity(r, False) if cat.get("feature") else ""}
   <section class="cat-body">
     <div class="wrap cat-body-grid">
       <div class="cat-groups">{groups_html}
@@ -724,7 +764,8 @@ def llms_txt():
         f"- Reseñas: {BIZ['rating']} de 5 en Google, con {BIZ['reviews']} reseñas (diciembre de 2026).",
         "- Primera consulta de evaluación: sin cargo.",
         "- El centro: sala de recepción amplia y un consultorio exclusivo con normas de higiene y asepsia de nivel quirúrgico. Atención individual y privada, con turnos organizados para evitar esperas.",
-        "- Novedades: facial K-Beauty con PDRN Cristal y PDRN Bioserum (NAD/NMN y polipéptidos), exosomas V-Tech de origen italiano con microneedling (Dermapen), ritual de masaje facial coreano y cuidado de manos con radiofrecuencia y PDRN. Productos PDRN disponibles para la rutina en casa.",
+        "- Tratamiento premium: Facial Longevity de regeneración celular con exosomas V-Tech (línea italiana, exosomas sintetizados en laboratorio), aplicados con Dermapen después de una limpieza profunda obligatoria. Los protocolos incorporan NAD+, NMN y péptidos. KAM trabaja con exosomas V-Tech desde 2025.",
+        "- Novedades: facial K-Beauty con PDRN Cristal y PDRN Bioserum (NAD/NMN y polipéptidos), ritual de masaje facial coreano y cuidado de manos con radiofrecuencia y PDRN. Productos PDRN disponibles para la rutina en casa.",
         "- Aparatología según normas ANMAT.",
     ] + [f"- {t}: {', '.join(bs)}. {d}" for t, bs, d in PRODUCT_LINES] + [
         "- Peelings químicos y rellenos con ácido hialurónico: los realiza una médica.",
